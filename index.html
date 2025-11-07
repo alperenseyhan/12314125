@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kahve Daveti</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      margin: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-top: 50px;
+      color: #333;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin-bottom: 100px;
+    }
+    button {
+      padding: 15px 40px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease-in-out;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #yes {
+      background-color: #4CAF50;
+      color: white;
+      order: 1;
+    }
+    #no {
+      background-color: #f44336;
+      color: white;
+      order: 2;
+    }
+    .gif-container {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    .gif-container img {
+      width: 150px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kahve içmeye çıkalım mı?</h1>
+  <div class="buttons">
+    <button id="yes">Evet</button>
+    <button id="no">Hayır</button>
+  </div>
+  <div class="gif-container">
+    <img src="https://i.pinimg.com/originals/ee/42/d9/ee42d91ece376e6847f6941b72269c76.gif" alt="Coffee gif">
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes');
+    const noBtn = document.getElementById('no');
+
+    noBtn.addEventListener('click', () => {
+      let yesScale = yesBtn.style.transform ? parseFloat(yesBtn.style.transform.replace(/[^0-9.]/g, '')) || 1 : 1;
+      let noScale = noBtn.style.transform ? parseFloat(noBtn.style.transform.replace(/[^0-9.]/g, '')) || 1 : 1;
+
+      // Dramatik büyüme ve küçülme efekti
+      yesScale *= 1.5;
+      noScale *= 0.7;
+
+      yesBtn.style.transform = `scale(${yesScale}) rotate(${(yesScale - 1) * 10}deg)`;
+      noBtn.style.transform = `scale(${noScale}) rotate(-${(1 - noScale) * 10}deg)`;
+
+      // Evet ekranı kapladığında final sahnesi
+      if (yesBtn.getBoundingClientRect().width >= window.innerWidth * 0.9 || yesBtn.getBoundingClientRect().height >= window.innerHeight * 0.9) {
+        yesBtn.style.position = 'fixed';
+        yesBtn.style.top = 0;
+        yesBtn.style.left = 0;
+        yesBtn.style.width = '100vw';
+        yesBtn.style.height = '100vh';
+        yesBtn.style.fontSize = '3rem';
+        yesBtn.innerText = 'Gidiyoruz! ☕';
+        yesBtn.style.borderRadius = '0';
+        noBtn.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
